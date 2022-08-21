@@ -1,4 +1,4 @@
-Nuim is an interpreted functional language with no parenthesis, ever. It uses the Reverse Polish Notation, originally designed for math formulas, to computer programming.
+Nuim is an interpreted functional language with no parenthesis, ever. It uses the Reverse Polish Notation, originally designed for math formulas, to computer programming. 
 
 ## Reverse Polish Notation
 
@@ -12,4 +12,28 @@ add : int -> int => int;
 add x y = x succ$ y pred$ add$
 add x 0 = x;
 ```
-The type signature, the first line, has three sections: the function name, the arguments, and the return type. You start with the function name, followed by whitespace and a `:`.  YOu then move on to the arguments types, which are seperated by `->`. The argument types are followed by a `=>` and then the return type. As usual, each logical line is ended by a `;`.
+The type signature, the first line, has three sections: the function name, the arguments, and the return type. You start with the function name, followed by whitespace and a `:`.  You then move on to the arguments types, which are separated by `->`. The argument types are followed by a `=>` and then the return type. As usual, each logical line is ended by a `;`.
+
+## Input and Output
+
+Nuim manages I/O by starting with a variable representing the stream, and applying functions that modify it and return the stream for further modification. For example, in order to print a line to the screen you can write `"Hello, World!" stdout println$`. This returns another stream that can be used for further modification. This can be seen in the following example:
+```
+out_hw : io_stream => io_stream;
+out_hw s = "Hello, World!" s println$;
+
+out_hm : io_stream => io_stream;
+out_hm s = "Hello, Mars!" s println$;
+
+main = stdout out_hw$ out_hm$
+```
+We start by defining a function called `out_hw` that just writes "Hello, World!", followed by a function called `out_hm` that just writes "Hello, Mars!". In the `main` function we chain them together to write both, separated by a newline.
+
+## Data Types
+
+Nuim has several primitive data types, and in the future will add support for creating custom types. The types in Nuim are:
+- `bool`: a boolean
+- `int`: a 32-bit integer
+- `double`: a 64-bit floating-point number
+- `io_stream`: a stream used for I/O, such as `stdin` and `stdout`
+- `char`: a single unicode character, denoted by a ' pair
+- `string`: a unicode string, denoted by a " pair
